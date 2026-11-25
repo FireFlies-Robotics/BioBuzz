@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.systems.Shooter;
 
 @TeleOp(name = "shooter Control", group = "TeleOp")
 @Config
-@Disabled
+//@Disabled
 
 
 public class ShooterCheck extends LinearOpMode {
