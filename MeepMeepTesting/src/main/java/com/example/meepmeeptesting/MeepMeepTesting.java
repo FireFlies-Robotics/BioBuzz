@@ -111,9 +111,13 @@ public class MeepMeepTesting {
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-12, -61.2, Math.toRadians(90)))
 //                        .turn(2000*Math.PI)
+                        .waitSeconds(3)
                         .splineToSplineHeading(new Pose2d(-15, -55, Math.toRadians(-180)), Math.toRadians(180))
                         .splineToConstantHeading(new Vector2d(-50, -61.1), Math.toRadians(-180))
                         .strafeTo(new Vector2d(-61.1, -61.1))
+                        .strafeTo(new Vector2d(-58, -58))
+                        .splineToSplineHeading(new Pose2d(-25, 45, -Math.toRadians(70)), Math.toRadians(55))
+                        .waitSeconds(3)
                 .build());
 
         meepMeep.setBackground(MeepMeep.Background.FIELD_CENTERSTAGE_JUICE_DARK)
