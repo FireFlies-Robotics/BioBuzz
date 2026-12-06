@@ -10,9 +10,6 @@ import org.firstinspires.ftc.teamcode.systems.Shooter;
 
 @TeleOp(name = "shooter Control", group = "TeleOp")
 @Config
-@Disabled
-
-
 public class ShooterCheck extends LinearOpMode {
     public static double targetVel = 2000;
 
@@ -31,11 +28,6 @@ public class ShooterCheck extends LinearOpMode {
 
             if (gamepad1.square){
                 shooter.setShotingPower(0);}
-
-
-
-
-
         }
     }
 }
