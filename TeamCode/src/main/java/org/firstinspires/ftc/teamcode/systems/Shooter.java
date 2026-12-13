@@ -6,10 +6,8 @@ import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
-    import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Utils.PID;
@@ -18,18 +16,18 @@ public class Shooter {
 
     PID pid;
     public static double kp = 0.002;
-    public static double ki = 0.0;
-    public static double kd = 0.0001;
+    public static double ki = 0.0045;
+    public static double kd = 0.000005;
 
 
 
-            public static double kS = 0.05, kV = 0.0001667 , kA = 0.000001; // Feedforward
+            public static double kS = 0.11, kV = 0.00006455 , kA = 0; // Feedforward
     //todo find real KP
     private LinearOpMode opMode;
     public CRServo tunet;
     public CRServo houd;
     public DcMotorEx leftShotingMotor;
-    public DcMotorEx rigtShotingMotor;
+//    public DcMotorEx rigtShotingMotor;
 
 
 //    public static double TARGRT_VEL = 5000;
@@ -39,7 +37,7 @@ public class Shooter {
     double lastTime = 0;
 
     double lastVelocity = 0;
-
+    final double convertToRPM = 60/28;
 
 
     public Shooter (LinearOpMode opMode) {
@@ -48,9 +46,9 @@ public class Shooter {
         pid = new PID(kp, ki, kd, opMode, 1.0);
         //     tunet = opMode.hardwareMap.get(CRServo.class, "tunet");
         leftShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftShootingMotor");
-        rigtShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightShootingMotor");
-        rigtShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        leftShotingMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+//        rigtShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightShootingMotor");
+//        rigtShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         voltageSensor = opMode.hardwareMap.voltageSensor.iterator().next();
         //   feywhed = opMode.hardwareMap.get(DcMotor.class, "feywhed");
@@ -58,7 +56,7 @@ public class Shooter {
     //    public void
     public void setShotingPower(double power) {
         leftShotingMotor.setPower(power);
-        rigtShotingMotor.setPower(power);
+//        rigtShotingMotor.setPower(power);
 
     }
     public void shooterPID(double targetVel){
@@ -70,7 +68,7 @@ public class Shooter {
         double currentTime = opMode.getRuntime();
 //        double dt = currentTixme - lastTime;
 
-        double velocity = leftShotingMotor.getVelocity();
+        double velocity = leftShotingMotor.getVelocity()* convertToRPM;
 
 
         double shootingPID = pid.calculatePIDValue(targetVel ,velocity);
