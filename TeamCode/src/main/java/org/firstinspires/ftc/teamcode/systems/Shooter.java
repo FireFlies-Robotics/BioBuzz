@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Utils.PID;
@@ -19,13 +20,13 @@ public class Shooter {
     public static double ki = 0.0045;
     public static double kd = 0.000005;
 
+    public static double UP = 1;
 
 
             public static double kS = 0.11, kV = 0.00006455 , kA = 0; // Feedforward
     //todo find real KP
     private LinearOpMode opMode;
-    public CRServo tunet;
-    public CRServo houd;
+    private Servo hoodServo;
     public DcMotorEx leftShotingMotor;
 //    public DcMotorEx rigtShotingMotor;
 
@@ -47,10 +48,12 @@ public class Shooter {
         //     tunet = opMode.hardwareMap.get(CRServo.class, "tunet");
         leftShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftShootingMotor");
 //        rigtShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightShootingMotor");
+        hoodServo = opMode.hardwareMap.get(Servo.class, "hoodServo");
 //        rigtShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         leftShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         voltageSensor = opMode.hardwareMap.voltageSensor.iterator().next();
+        hoodServo.setPosition(UP);
         //   feywhed = opMode.hardwareMap.get(DcMotor.class, "feywhed");
     }
     //    public void
