@@ -184,7 +184,7 @@ public class MainTeleop extends LinearOpMode {
                 );
 
                 rotation = Math.max(-0.8f,
-                        Math.min(0.8f, rotation));
+                          Math.min(0.8f, rotation));
 
             } else {
 
