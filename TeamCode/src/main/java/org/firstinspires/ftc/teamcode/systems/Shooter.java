@@ -28,7 +28,7 @@ public class Shooter {
     private LinearOpMode opMode;
     private Servo hoodServo;
     public DcMotorEx leftShotingMotor;
-//    public DcMotorEx rigtShotingMotor;
+    public DcMotorEx rigtShotingMotor;
 
 
 //    public static double TARGRT_VEL = 5000;
@@ -47,7 +47,7 @@ public class Shooter {
         pid = new PID(kp, ki, kd, opMode, 1.0);
         //     tunet = opMode.hardwareMap.get(CRServo.class, "tunet");
         leftShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "leftShootingMotor");
-//        rigtShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightShootingMotor");
+        rigtShotingMotor = opMode.hardwareMap.get(DcMotorEx.class, "rightShootingMotor");
         hoodServo = opMode.hardwareMap.get(Servo.class, "hoodServo");
 //        rigtShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         leftShotingMotor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -57,9 +57,13 @@ public class Shooter {
         //   feywhed = opMode.hardwareMap.get(DcMotor.class, "feywhed");
     }
     //    public void
+
+    public void setHoodPosition(double pos){
+        hoodServo.setPosition(pos);
+    }
     public void setShotingPower(double power) {
         leftShotingMotor.setPower(power);
-//        rigtShotingMotor.setPower(power);
+        rigtShotingMotor.setPower(power);
 
     }
     public void shooterPID(double targetVel){
@@ -71,7 +75,7 @@ public class Shooter {
         double currentTime = opMode.getRuntime();
 //        double dt = currentTixme - lastTime;
 
-        double velocity = leftShotingMotor.getVelocity()* convertToRPM;
+        double velocity = rigtShotingMotor.getVelocity()* convertToRPM;
 
 
         double shootingPID = pid.calculatePIDValue(targetVel ,velocity);

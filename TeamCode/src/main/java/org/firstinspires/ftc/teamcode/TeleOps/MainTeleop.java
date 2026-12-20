@@ -54,8 +54,8 @@ public class MainTeleop extends LinearOpMode {
         transfer = new Transfer(this);
         shooter = new Shooter(this);
         wheels = new Wheels(this, imu);
-        aprilTagCamera = new AprilTagCamera(this);
-        aprilTagCamera.startDashboardStream(60);
+//        aprilTagCamera = new AprilTagCamera(this);
+//        aprilTagCamera.startDashboardStream(60);
 
         rotationController = new PIDFController(
                 rotKP, rotKI, rotKD, 0
@@ -81,8 +81,8 @@ public class MainTeleop extends LinearOpMode {
 
         while (opModeIsActive()) {
             double startTime = runtime.milliseconds();
-            double shooterVelocity = shooter.leftShotingMotor.getVelocity();
-
+            double shooterVelocity = shooter.rigtShotingMotor.getVelocity() * 60/28;
+            shooter.setHoodPosition(Shooter.UP);
             if (gamepad1.options) {
                 imu.resetYaw();
             }
@@ -105,7 +105,7 @@ public class MainTeleop extends LinearOpMode {
             }
 
             // Shooter feeding (override intake)
-            if (gamepad1.right_bumper && shooterVelocity >= (targetVelocity - 35) && shooterVelocity <= (targetVelocity + 35)  ) {
+            if (gamepad1.right_bumper && shooterVelocity >= (targetVelocity - 35)) {
                 transferPower = 1;
             }
 
@@ -148,7 +148,7 @@ public class MainTeleop extends LinearOpMode {
 
             TelemetryPacket packet = new TelemetryPacket();
             packet.put("time", runtime.nanoseconds());
-            packet.put("shooting velocity", shooterVelocity);
+//            packet.put("shooting velocity", shooterVelocity);
             packet.put("loop time", endTime - startTime);
 
             FtcDashboard.getInstance().sendTelemetryPacket(packet);
@@ -157,13 +157,13 @@ public class MainTeleop extends LinearOpMode {
 
 
             // Get AprilTag bearing
-            clusterX = aprilTagCamera.getClusterBearing();
+//            clusterX = aprilTagCamera.getClusterBearing();
 
             telemetry.addData("AprilTag Bearing", clusterX);
-            telemetry.addData(
-                    "AprilTags Detected",
-                    aprilTagCamera.getDetectionCount()
-            );
+//            telemetry.addData(
+//                    "AprilTags Detected",
+//                    aprilTagCamera.getDetectionCount()
+//            );
 
             if (gamepad1.options) {
                 imu.resetYaw();
@@ -206,7 +206,7 @@ public class MainTeleop extends LinearOpMode {
         }
 
         // Release camera resources
-        aprilTagCamera.close();
+//        aprilTagCamera.close();
             telemetry.update();
 
     }
