@@ -24,7 +24,7 @@ public class ShooterCheck extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         // Before loop
         Servo aimingServo = hardwareMap.get(Servo.class, "hoodServo");
-        double newPosition;
+//        double newPosition;
 
         shooter = new Shooter(this);
         shooter.setShotingPower(0);
@@ -40,8 +40,8 @@ public class ShooterCheck extends LinearOpMode {
                 shooter.setShotingPower(0);
             }
 
-            newPosition = closed - aimingFraction*(closed - open);
-            aimingServo.setPosition(newPosition);
+//            newPosition = closed - aimingFraction*(closed - open);
+            aimingServo.setPosition(Shooter.UP);
         }
     }
 }
