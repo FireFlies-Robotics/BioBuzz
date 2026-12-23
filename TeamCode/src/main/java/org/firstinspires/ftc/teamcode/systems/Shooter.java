@@ -20,7 +20,7 @@ public class Shooter {
     public static double ki = 0.0045;
     public static double kd = 0.000005;
 
-    public static double UP = 1;
+    public static double UP = 0.8;
 
 
             public static double kS = 0.11, kV = 0.00006455 , kA = 0; // Feedforward

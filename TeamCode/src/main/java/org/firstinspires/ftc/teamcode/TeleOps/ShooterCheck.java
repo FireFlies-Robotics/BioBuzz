@@ -23,7 +23,7 @@ public class ShooterCheck extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // Before loop
-        Servo aimingServo = hardwareMap.get(Servo.class, "aiming");
+        Servo aimingServo = hardwareMap.get(Servo.class, "hoodServo");
         double newPosition;
 
         shooter = new Shooter(this);

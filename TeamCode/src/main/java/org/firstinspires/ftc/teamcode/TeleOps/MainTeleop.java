@@ -43,6 +43,7 @@ public class MainTeleop extends LinearOpMode {
 
 
     int targetVelocity = 0;
+    public static int TargetVelocity = 2500;
 
     private ElapsedTime runtime = new ElapsedTime();
 
@@ -128,7 +129,7 @@ public class MainTeleop extends LinearOpMode {
             lastpress = gamepad1.left_bumper;
 
             if (shootingOn) {
-                targetVelocity = 3000;
+                targetVelocity = TargetVelocity;
             } else {
                 targetVelocity = 0;
             }
@@ -191,8 +192,7 @@ public class MainTeleop extends LinearOpMode {
                 rotation = gamepad1.right_stick_x;
                 rotationController.reset();
             }
-
-            // Drive
+            shooter.setHoodPosition(Shooter.UP)     ;    // Drive
             wheels.setMaxSpeed(
                     1 - 0.7 * gamepad1.left_trigger
             );
